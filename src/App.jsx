@@ -7,6 +7,12 @@ function App() {
   const [onlyRunning, setOnlyRunning] = useState(false);
   const [sortByYear, setSortByYear] = useState(false);
 
+  const [savedIds, setSavedIds] = useState([]);
+
+  function toggleSaved(id) {
+    setSavedIds(ids => ids.includes(id) ? ids.filter(savedId => savedId !== id) : [...ids, id]);
+  }
+
   let visibleSeries = onlyRunning ? series.filter(show => !show.ended) : series;
   if (sortByYear) {
     visibleSeries = [...visibleSeries].sort((first, second) => first.startYear - second.startYear);
@@ -14,7 +20,7 @@ function App() {
 
   return (
     <>
-      <Header platform={platform} count={series.length} />
+      <Header platform={platform} count={series.length} savedCount={savedIds.length} />
       <main className="page">
         <div className="toolbar">
           <button
@@ -33,7 +39,7 @@ function App() {
           </button>
         </div>
         <h2 className="page__title">הסדרות ({visibleSeries.length})</h2>
-        <SeriesList series={visibleSeries} />
+        <SeriesList series={visibleSeries} savedIds={savedIds} onToggleSaved={toggleSaved} />
       </main>
     </>
   );
